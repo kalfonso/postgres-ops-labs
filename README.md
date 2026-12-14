@@ -364,6 +364,7 @@ ALTER SEQUENCE legacy_orders_id_seq AS bigint;
 
 -- 2. Move default & sequence ownership to id_new
 ALTER TABLE legacy_orders ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE legacy_orders ALTER COLUMN id DROP NOT NULL;
 ALTER TABLE legacy_orders ALTER COLUMN id_new SET DEFAULT nextval('legacy_orders_id_seq');
 ALTER SEQUENCE legacy_orders_id_seq OWNED BY legacy_orders.id_new;
 
