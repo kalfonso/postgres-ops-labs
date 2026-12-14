@@ -376,7 +376,6 @@ ALTER TABLE legacy_orders ALTER COLUMN id_new SET NOT NULL;
 ALTER TABLE legacy_orders DROP CONSTRAINT chk_legacy_orders_id_new_not_null;
 
 -- 5. Rename columns
-DROP FUNCTION sync_legacy_orders_id_new();
 ALTER TABLE legacy_orders RENAME COLUMN id TO id_old;
 ALTER TABLE legacy_orders RENAME COLUMN id_new TO id;
 
